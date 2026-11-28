@@ -43,7 +43,7 @@ La carte n'a pas de définition PlatformIO propre. `esp32-s3-devkitc-1` sert de 
 
 La première compilation télécharge le framework et les outils ESP32, plusieurs gigaoctets au total. Comptez plusieurs minutes, puis quelques secondes pour les compilations suivantes.
 
-Les dépôts contiennent aussi des exemples complets. Leur `platformio.ini` utilise des liens `symlink://` entre dépôts voisins, donc pour les compiler tels quels, clonez `cnfx-can` à côté de `cnfx-motor-lib`, puis lancez `pio run -d examples/esp32-main`.
+Les dépôts contiennent aussi des exemples complets, compilables directement après un clone, par exemple avec `pio run -d examples/esp32-main`.
 
 ## Les bibliothèques
 
@@ -77,7 +77,7 @@ void loop() {
 }
 ```
 
-L'exemple de la carte capteurs utilise déjà GPIO47 et GPIO48. Celui du driver utilise GPIO11 et GPIO12, parce qu'il tourne sur une carte de développement.
+Les deux exemples utilisent GPIO47 et GPIO48.
 
 `can.begin()` renvoie true même si le bus est mal câblé, il ne détecte pas les erreurs de branchement. Si rien ne répond, vérifiez le câblage, les deux cavaliers de terminaison et les adresses avant de chercher dans le code.
 

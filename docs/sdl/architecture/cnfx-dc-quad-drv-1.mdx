@@ -84,6 +84,7 @@ void loop() {
 - Le nœud passé au constructeur doit correspondre aux cavaliers JP2 à JP4 de la carte. Pour le nœud 1 des exemples, fermez JP2.
 - Les canaux 0 à 3 commandent les quatre sorties moteur, dans l'ordre des connecteurs J6, J7, J8 et J9.
 - Seul le mode PWM est implémenté sur cette carte. Une valeur négative inverse le sens et 0 arrête le moteur.
+- Un nœud ou un canal qui n'existe pas est ignoré sans erreur.
 - La commande est gardée par la carte, il n'est pas nécessaire de la renvoyer en boucle.
 - `set()` renvoie false quand la trame n'a pas pu être envoyée. Au démarrage, ça peut simplement vouloir dire que la carte n'est pas alimentée ou pas branchée, pas qu'il y a un bug dans le code. Un true signifie que la trame est partie, pas que la carte l'a reçue.
 

@@ -92,6 +92,6 @@ void loop() {
 - `configure()` renvoie true dès que la trame est partie, sans accusé de réception.
 - Tant que rien n'est configuré, les LED restent éteintes.
 - Si la carte est absente ou mal alimentée, `reading()` reste à zéro, ce qui ne veut pas dire que la ligne est uniforme.
-- Un seul objet LineSensor peut être actif par programme.
+- Plusieurs objets LineSensor peuvent coexister, un par nœud, dans la limite des 32 handlers du contrôleur.
 
 Le README du dépôt détaille l'API et l'exemple `examples/esp32-line` lit les dix capteurs. La page [Programmer la carte de contrôle](/sdl/architecture/programmation) donne la configuration PlatformIO et l'initialisation du CAN.
