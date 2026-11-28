@@ -56,6 +56,34 @@ Un doute sur la soudure ? L'atelier [soudure](/supports-ateliers/semaine-elec/so
 - [Schéma PDF](/files/pcb/cnfx-dc-quad-drv-1/cnfx-dc-quad-drv-1-schematic.pdf)
 - [Fichiers KiCad](https://github.com/Galacs/cnfx-dc-quad-drv-1)
 
-## Bibliothèque PlatformIO
+## Utilisation
 
-En cours.
+Le firmware de la carte est déjà installé. Elle n'est pas à programmer, elle se commande depuis la carte de contrôle avec la bibliothèque [cnfx-motor-lib](https://github.com/Valrobotik/cnfx-motor-lib).
+
+```cpp
+#include <cnfx_can/cnfx_can.h>
+#include <cnfx_motor/motor.h>
+
+using cnfx::can::CanController;
+using cnfx::motor::Mode;
+using cnfx::motor::Motor;
+
+CanController can;
+Motor moteur(can, 1, 0);  // nœud 1, canal 0
+
+void setup() {
+  can.begin(GPIO_NUM_39, GPIO_NUM_40);
+}
+
+void loop() {
+  can.poll();
+  moteur.set(Mode::PWM, 50);  // 50 %
+}
+```
+
+- Le nœud passé au constructeur doit correspondre aux cavaliers JP2 à JP4 de la carte.
+- Les canaux 0 à 3 commandent les quatre sorties moteur, dans l'ordre des connecteurs J6, J7, J8 et J9.
+- Seul le mode PWM est implémenté sur cette carte. Une valeur négative inverse le sens et 0 arrête le moteur.
+- `set()` renvoie false si la trame n'a pas pu être envoyée.
+
+Le README du dépôt détaille l'API et l'exemple `examples/esp32-main` montre un petit robot complet. La page [Programmer la carte de contrôle](/sdl/architecture/programmation) donne la configuration PlatformIO et l'initialisation du CAN.

@@ -18,6 +18,8 @@ Chaque carte a sa page avec son schéma, la liste des connecteurs à souder et s
 | [CNFX CB ESP32S3 1](/sdl/architecture/cnfx-cb-esp32s3-1) | Fait tourner le programme du robot. |
 | [CNFX Line Sensor 1](/sdl/architecture/cnfx-line-sensor-1) | Lit la ligne avec dix capteurs infrarouges. |
 
+Le driver et la carte capteurs sont livrés avec leur firmware. Seule la carte de contrôle se programme, avec les bibliothèques CNFX qui parlent aux autres cartes. La page [Programmer la carte de contrôle](/sdl/architecture/programmation) explique comment créer le projet et utiliser ces bibliothèques.
+
 ## Le bus CAN
 
 La carte de contrôle, le driver et la carte capteurs se parlent par un bus CAN. Il tient sur deux fils, CANH et CANL, et ces trois cartes sont branchées dessus, ce qui permet à n'importe laquelle de discuter avec les autres sans câblage dédié.

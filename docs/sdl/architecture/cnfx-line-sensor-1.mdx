@@ -60,6 +60,36 @@ Un doute sur la soudure ? L'atelier [soudure](/supports-ateliers/semaine-elec/so
 - [Schéma PDF](/files/pcb/cnfx-line-sensor-1/cnfx-line-sensor-1-schematic.pdf)
 - [Fichiers KiCad](https://github.com/Galacs/cnfx-line-sensor-1)
 
-## Bibliothèque PlatformIO
+## Utilisation
 
-En cours.
+Le firmware de la carte est déjà installé. Elle n'est pas à programmer, elle se lit depuis la carte de contrôle avec la bibliothèque [cnfx-line-sensor-lib](https://github.com/Valrobotik/cnfx-line-sensor-lib).
+
+```cpp
+#include <cnfx_can/cnfx_can.h>
+#include <cnfx_line_sensor/line_sensor.h>
+
+using cnfx::can::CanController;
+using cnfx::line::LineSensor;
+
+CanController can;
+LineSensor capteurs(can, 2);
+
+void setup() {
+  can.begin(GPIO_NUM_39, GPIO_NUM_40);
+  capteurs.begin();
+  capteurs.configure(255, 1000, 50);
+}
+
+void loop() {
+  can.poll();
+  const cnfx::line::Reading& r = capteurs.reading();
+  // r.ls1 à r.ls10
+}
+```
+
+- Le nœud passé au constructeur doit correspondre aux cavaliers JP1 à JP3 de la carte.
+- `configure()` règle le courant des LED, la fréquence de modulation et la fréquence d'envoi. La configuration est stockée en RAM et revient aux valeurs par défaut au redémarrage.
+- Tant que rien n'est configuré, les LED restent éteintes.
+- Un seul objet LineSensor peut être actif par programme.
+
+Le README du dépôt détaille l'API et l'exemple `examples/esp32-line` lit les dix capteurs. La page [Programmer la carte de contrôle](/sdl/architecture/programmation) donne la configuration PlatformIO et l'initialisation du CAN.

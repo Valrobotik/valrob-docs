@@ -1,0 +1,80 @@
+---
+title: Programmer la carte de contrôle
+sidebar_position: 5
+description: "Créer un projet PlatformIO pour la carte de contrôle et piloter les autres cartes avec les bibliothèques CNFX."
+---
+
+# Programmer la carte de contrôle
+
+La carte de contrôle est la seule carte que vous programmez. Le driver, la carte capteurs et la carte d'alimentation arrivent avec leur firmware, il n'y a rien à flasher dessus.
+
+Tout se fait avec PlatformIO, en Arduino, et les bibliothèques CNFX pour le bus CAN.
+
+## Créer le projet
+
+Le plus simple est de partir de l'exemple `examples/esp32-main` du dépôt [cnfx-motor-lib](https://github.com/Valrobotik/cnfx-motor-lib), qui est déjà configuré pour l'ESP32-S3.
+
+Pour un projet neuf, la configuration ressemble à ça.
+
+```ini
+[env:esp32]
+platform = https://github.com/pioarduino/platform-espressif32/releases/download/stable/platform-espressif32.zip
+board = esp32-s3-devkitc-1
+framework = arduino
+board_build.partitions = max_app_4MB.csv
+monitor_speed = 115200
+build_flags =
+	-DARDUINO_USB_CDC_ON_BOOT=1
+lib_deps =
+	https://github.com/Valrobotik/cnfx-can.git
+	https://github.com/Valrobotik/cnfx-motor-lib.git
+	https://github.com/Valrobotik/cnfx-line-sensor-lib.git
+```
+
+Le fichier `max_app_4MB.csv` se trouve dans les dossiers d'exemples des dépôts, il faut le copier à la racine du projet. Sans lui, retirez la ligne `board_build.partitions`.
+
+## Les bibliothèques
+
+- [cnfx-can](https://github.com/Valrobotik/cnfx-can) gère le bus CAN, à 500 kbit/s. C'est la base des deux autres.
+- [cnfx-motor-lib](https://github.com/Valrobotik/cnfx-motor-lib) commande le driver de moteurs.
+- [cnfx-line-sensor-lib](https://github.com/Valrobotik/cnfx-line-sensor-lib) lit la carte capteurs.
+
+Chacune a son README et un exemple complet côté ESP32 dans `examples/`.
+
+## Initialiser le CAN
+
+Sur la carte de contrôle, le CAN est câblé sur GPIO39 (RX) et GPIO40 (TX).
+
+```cpp
+#include <Arduino.h>
+#include <cnfx_can/cnfx_can.h>
+
+using cnfx::can::CanController;
+
+CanController can;
+
+void setup() {
+  Serial.begin(115200);
+  if (!can.begin(GPIO_NUM_39, GPIO_NUM_40)) {
+    Serial.println("CAN init failed");
+  }
+}
+
+void loop() {
+  can.poll();
+}
+```
+
+Les exemples des dépôts utilisent d'autres broches, parce qu'ils tournent sur des cartes de développement. Sur la carte de contrôle, ce sont bien GPIO39 et GPIO40.
+
+Pensez à appeler `can.poll()` dans la boucle, sinon rien n'est reçu.
+
+## Messages définis par les équipes
+
+Les bibliothèques CNFX utilisent une partie des identifiants CAN. Pour vos propres messages, la plage `0x600` à `0x7FF` est réservée aux équipes. Le README de [cnfx-can](https://github.com/Valrobotik/cnfx-can) explique comment définir un message avec `CAN_STRUCT` et `make_id`.
+
+## Téléverser
+
+La carte se programme par l'USB-C, sans adaptateur. Après un `pio run -t upload`, la console série est disponible sur le port USB à 115200 bauds.
+
+Si le téléversement ne démarre pas, maintenez le bouton BOOT pendant un appui sur RST, relâchez RST puis BOOT, et relancez l'upload.
