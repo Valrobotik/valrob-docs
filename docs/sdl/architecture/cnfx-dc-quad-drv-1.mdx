@@ -85,6 +85,10 @@ void loop() {
 - Les canaux 0 à 3 commandent les quatre sorties moteur, dans l'ordre des connecteurs J6, J7, J8 et J9.
 - Seul le mode PWM est implémenté sur cette carte. Une valeur négative inverse le sens et 0 arrête le moteur.
 - La commande est gardée par la carte, il n'est pas nécessaire de la renvoyer en boucle.
-- `set()` renvoie false quand la trame n'a pas pu être envoyée. Au démarrage, ça peut simplement vouloir dire que la carte n'est pas alimentée ou pas branchée, pas qu'il y a un bug dans le code.
+- `set()` renvoie false quand la trame n'a pas pu être envoyée. Au démarrage, ça peut simplement vouloir dire que la carte n'est pas alimentée ou pas branchée, pas qu'il y a un bug dans le code. Un true signifie que la trame est partie, pas que la carte l'a reçue.
+
+:::warning
+La carte garde la dernière consigne. Si la carte de contrôle redémarre, plante, ou si le câble CAN se débranche, le moteur continue à la dernière vitesse. Coupez l'alimentation avant de reprogrammer ou de débrancher un câble.
+:::
 
 Le README du dépôt détaille l'API et l'exemple `examples/esp32-main` montre un petit robot complet. La page [Programmer la carte de contrôle](/sdl/architecture/programmation) donne la configuration PlatformIO et l'initialisation du CAN.

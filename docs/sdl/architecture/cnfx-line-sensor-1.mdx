@@ -89,7 +89,9 @@ void loop() {
 
 - Le nœud passé au constructeur doit correspondre aux cavaliers JP1 à JP3 de la carte. Pour le nœud 2 des exemples, fermez JP2.
 - `configure()` règle la PWM des LED de 0 à 255, la fréquence de modulation de 100 à 1000 Hz et la fréquence d'envoi des mesures. La configuration est stockée en RAM et revient aux valeurs par défaut au redémarrage.
+- `configure()` renvoie true dès que la trame est partie, sans accusé de réception.
 - Tant que rien n'est configuré, les LED restent éteintes.
+- Si la carte est absente ou mal alimentée, `reading()` reste à zéro, ce qui ne veut pas dire que la ligne est uniforme.
 - Un seul objet LineSensor peut être actif par programme.
 
 Le README du dépôt détaille l'API et l'exemple `examples/esp32-line` lit les dix capteurs. La page [Programmer la carte de contrôle](/sdl/architecture/programmation) donne la configuration PlatformIO et l'initialisation du CAN.
