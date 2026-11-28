@@ -72,18 +72,19 @@ CanController can;
 Motor moteur(can, 1, 0);  // nœud 1, canal 0
 
 void setup() {
-  can.begin(GPIO_NUM_39, GPIO_NUM_40);
+  can.begin(GPIO_NUM_47, GPIO_NUM_48);
+  moteur.set(Mode::PWM, 50);  // 50 %
 }
 
 void loop() {
   can.poll();
-  moteur.set(Mode::PWM, 50);  // 50 %
 }
 ```
 
-- Le nœud passé au constructeur doit correspondre aux cavaliers JP2 à JP4 de la carte.
+- Le nœud passé au constructeur doit correspondre aux cavaliers JP2 à JP4 de la carte. Pour le nœud 1 des exemples, fermez JP2.
 - Les canaux 0 à 3 commandent les quatre sorties moteur, dans l'ordre des connecteurs J6, J7, J8 et J9.
 - Seul le mode PWM est implémenté sur cette carte. Une valeur négative inverse le sens et 0 arrête le moteur.
-- `set()` renvoie false si la trame n'a pas pu être envoyée.
+- La commande est gardée par la carte, il n'est pas nécessaire de la renvoyer en boucle.
+- `set()` renvoie false quand la trame n'a pas pu être envoyée. Au démarrage, ça peut simplement vouloir dire que la carte n'est pas alimentée ou pas branchée, pas qu'il y a un bug dans le code.
 
 Le README du dépôt détaille l'API et l'exemple `examples/esp32-main` montre un petit robot complet. La page [Programmer la carte de contrôle](/sdl/architecture/programmation) donne la configuration PlatformIO et l'initialisation du CAN.

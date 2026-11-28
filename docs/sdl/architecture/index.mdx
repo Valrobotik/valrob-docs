@@ -28,7 +28,7 @@ Le bus se câble en chaîne. Chacune a deux connecteurs CAN, un qui vient de la 
 
 Les deux connecteurs CAN d'une carte sont câblés en parallèle sur le même CANH et le même CANL, et peu importe lequel sert à l'arrivée ou au départ. Il n'y a pas de câble en Y à fabriquer, la carte fait déjà la jonction.
 
-Chaque carte répond à une adresse de 0 à 7, choisie par les cavaliers ADDR0 à ADDR2. Deux cartes avec la même adresse se gênent sur le bus, donc chacune doit avoir la sienne.
+Les cartes qui répondent sur le bus ont une adresse de 0 à 7, choisie par leurs cavaliers ADDR0 à ADDR2. Deux cartes avec la même adresse se gênent sur le bus, donc chacune doit avoir la sienne.
 
 :::note
 Comme le kit ne contient qu'une carte de chaque type, la valeur choisie n'a pas beaucoup d'importance. Il suffit que le programme utilise la même adresse que celle réglée sur la carte. Si vous ajoutez une deuxième carte du même type, par exemple un second capteur de ligne ou un deuxième driver pour piloter plus de moteurs, donnez-leur des adresses différentes.

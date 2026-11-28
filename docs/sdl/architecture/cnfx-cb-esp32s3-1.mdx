@@ -18,7 +18,7 @@ Cette carte n'a pas de firmware fourni. C'est vous qui écrivez tout le programm
 
 - ESP32-S3FN8, 8 Mo de flash, Wi-Fi et Bluetooth, antenne céramique
 - USB-C pour l'alimentation et l'USB natif de l'ESP32
-- Transceiver CAN SN65HVD230
+- Transceiver CAN SN65HVD230, sur GPIO47 et GPIO48
 - Alimentation 5 V par J1, protection par eFuse TPS259472A, régulateur 3,3 V AP7361C
 - Buzzer magnétique MLT-5020 et LED RGB WS2812B
 - Sortie pour bandeau RGB sur JST PH 3 broches (J5)
@@ -58,7 +58,7 @@ Le connecteur USB-C (J2) est un composant CMS, il est déjà monté.
 
 La troisième broche de J1 n'alimente rien. C'est une entrée de mesure de tension, ramenée au convertisseur analogique par un diviseur.
 
-Les cavaliers JP2 à JP4 règlent l'adresse CAN de la carte. JP2 vaut 1, JP3 vaut 2 et JP4 vaut 4, ce qui donne une adresse entre 0 et 7. Donnez une adresse différente à chaque carte du bus.
+Les cavaliers JP2 à JP4 relient les entrées ADDR0, ADDR1 et ADDR2 à la masse. Les bibliothèques CNFX ne les lisent pas, puisque la carte de contrôle est le maître du bus. Ils restent libres pour votre firmware, avec ADDR0 sur GPIO6, ADDR1 sur GPIO5 et ADDR2 sur GPIO4.
 
 Un doute sur la soudure ? L'atelier [soudure](/supports-ateliers/semaine-elec/soudure) couvre les bases.
 
