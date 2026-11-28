@@ -10,11 +10,17 @@ La carte de contrôle est la seule carte que vous programmez. Le driver, la cart
 
 Tout se fait avec PlatformIO, en Arduino, et les bibliothèques CNFX pour le bus CAN.
 
+## Installer PlatformIO
+
+Installez PlatformIO, soit avec l'extension PlatformIO IDE dans VS Code, soit en ligne de commande. Vérifiez ensuite que la commande répond.
+
+```sh
+pio --version
+```
+
 ## Créer le projet
 
-Le plus simple est de partir de l'exemple `examples/esp32-main` du dépôt [cnfx-motor-lib](https://github.com/Valrobotik/cnfx-motor-lib), qui est déjà configuré pour l'ESP32-S3.
-
-Pour un projet neuf, la configuration ressemble à ça.
+Créez un projet PlatformIO pour la carte, ou partez d'un projet vide. La configuration ci-dessous suffit.
 
 ```ini
 [env:esp32]
@@ -23,6 +29,8 @@ board = esp32-s3-devkitc-1
 framework = arduino
 board_build.partitions = max_app_4MB.csv
 monitor_speed = 115200
+monitor_eol = LF
+monitor_dtr = 0
 build_flags =
 	-DARDUINO_USB_CDC_ON_BOOT=1
 lib_deps =
@@ -31,7 +39,11 @@ lib_deps =
 	https://github.com/Valrobotik/cnfx-line-sensor-lib.git
 ```
 
-Le fichier `max_app_4MB.csv` se trouve dans les dossiers d'exemples des dépôts, il faut le copier à la racine du projet. Sans lui, retirez la ligne `board_build.partitions`.
+La carte n'a pas de définition PlatformIO propre. `esp32-s3-devkitc-1` sert de base, c'est le même microcontrôleur et la même taille de flash. Le schéma de partition `max_app_4MB.csv` est fourni par le framework Arduino, il n'y a rien à copier.
+
+La première compilation télécharge le framework et les outils ESP32, plusieurs gigaoctets au total. Comptez plusieurs minutes, puis quelques secondes pour les compilations suivantes.
+
+Les dépôts contiennent aussi des exemples complets. Leur `platformio.ini` utilise des liens `symlink://` entre dépôts voisins, donc pour les compiler tels quels, clonez `cnfx-can` à côté de `cnfx-motor-lib`, puis lancez `pio run -d examples/esp32-main`.
 
 ## Les bibliothèques
 
@@ -43,7 +55,7 @@ Chacune a son README et un exemple complet côté ESP32 dans `examples/`.
 
 ## Initialiser le CAN
 
-Sur la carte de contrôle, le CAN est câblé sur GPIO39 (RX) et GPIO40 (TX).
+Sur la carte de contrôle, le CAN est câblé sur GPIO47 (RX) et GPIO48 (TX).
 
 ```cpp
 #include <Arduino.h>
@@ -55,7 +67,7 @@ CanController can;
 
 void setup() {
   Serial.begin(115200);
-  if (!can.begin(GPIO_NUM_39, GPIO_NUM_40)) {
+  if (!can.begin(GPIO_NUM_47, GPIO_NUM_48)) {
     Serial.println("CAN init failed");
   }
 }
@@ -65,7 +77,9 @@ void loop() {
 }
 ```
 
-Les exemples des dépôts utilisent d'autres broches, parce qu'ils tournent sur des cartes de développement. Sur la carte de contrôle, ce sont bien GPIO39 et GPIO40.
+L'exemple de la carte capteurs utilise déjà GPIO47 et GPIO48. Celui du driver utilise GPIO11 et GPIO12, parce qu'il tourne sur une carte de développement.
+
+`can.begin()` renvoie true même si le bus est mal câblé, il ne détecte pas les erreurs de branchement. Si rien ne répond, vérifiez le câblage, les deux cavaliers de terminaison et les adresses avant de chercher dans le code.
 
 Pensez à appeler `can.poll()` dans la boucle, sinon rien n'est reçu.
 
@@ -75,6 +89,11 @@ Les bibliothèques CNFX utilisent une partie des identifiants CAN. Pour vos prop
 
 ## Téléverser
 
-La carte se programme par l'USB-C, sans adaptateur. Après un `pio run -t upload`, la console série est disponible sur le port USB à 115200 bauds.
+La carte se programme par l'USB-C, sans adaptateur. Branchez la carte, puis lancez l'upload et la console.
 
-Si le téléversement ne démarre pas, maintenez le bouton BOOT pendant un appui sur RST, relâchez RST puis BOOT, et relancez l'upload.
+```sh
+pio run -t upload
+pio device monitor -b 115200
+```
+
+Le port apparaît comme un port USB série, par exemple `/dev/ttyACM0` sous Linux ou `COM3` sous Windows. Si le téléversement ne démarre pas, maintenez le bouton BOOT pendant un appui sur RST, relâchez RST puis BOOT, et relancez l'upload.
