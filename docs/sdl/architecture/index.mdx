@@ -20,6 +20,8 @@ Chaque carte a sa page avec son schéma, la liste des connecteurs à souder et s
 
 Le driver et la carte capteurs sont livrés avec leur firmware. Seule la carte de contrôle se programme, avec les bibliothèques CNFX qui parlent aux autres cartes. La page [Programmer la carte de contrôle](/sdl/architecture/programmation) explique comment créer le projet et utiliser ces bibliothèques.
 
+Des exemples d'utilisation sont sur les pages des cartes, dans leur section Utilisation, pour le [driver](/sdl/architecture/cnfx-dc-quad-drv-1#utilisation) et pour les [capteurs de ligne](/sdl/architecture/cnfx-line-sensor-1#utilisation).
+
 ## Le bus CAN
 
 La carte de contrôle, le driver et la carte capteurs se parlent par un bus CAN. Il tient sur deux fils, CANH et CANL, et ces trois cartes sont branchées dessus, ce qui permet à n'importe laquelle de discuter avec les autres sans câblage dédié.
