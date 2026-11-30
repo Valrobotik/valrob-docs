@@ -108,6 +108,7 @@ const config: Config = {
       logo: {
         alt: 'logo Valrobotik',
         src: 'img/logo.svg',
+        href: '/sdl/',
       },
       items: [
         {

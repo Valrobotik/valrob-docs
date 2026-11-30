@@ -1,0 +1,3 @@
+# The site root is only an entry point: send visitors and crawlers to the
+# Suiveurs de lignes section.
+/ /sdl/ 302
